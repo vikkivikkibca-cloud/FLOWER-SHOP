@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <title>🌸 மலர் கடை</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+  <style>
+    body {
+      font-family: 'Noto Sans Tamil', sans-serif;
+      background: linear-gradient(to right, #fff0f5, #ffe0e1);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .section {
+      flex: 1 1 50%;
+      box-sizing: border-box;
+      padding: 20px;
+      min-width: 350px;
+    }
+
+    nav {
+      background: #ff5d8f;
+      padding: 12px 20px;
+      text-align: center;
+      color: white;
+      font-weight: bold;
+      font-size: 20px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      width: 100%;
+    }
+
+    h2, h1 {
+      text-align: center;
+      color: white;
+      background: #ff5d8f;
+      padding: 15px;
+      border-radius: 0 0 12px 12px;
+      font-size: 26px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      margin: 0;
+    }
+
+    form {
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 5px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 15px;
+      background: #25D366;
+      color: white;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    }
+
+    button:hover {
+      background: #1ebe5d;
+    }
+
+    .delivery-info {
+      background: #fff8fc;
+      color: #c2185b;
+      border-left: 5px solid #ff5d8f;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 16px;
+      margin-top: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .payment-form img {
+      max-width: 200px;
+      margin: 0 auto;
+      display: block;
+      border-radius: 15px;
+    }
+
+    .example-box {
+      background: #fff5fa;
+      border: 2px dashed #ff69b4;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 12px;
+      font-size: 15px;
+      color: #c2185b;
+    }
+
+    .example-box strong {
+      color: #d63384;
+    }
+
+    @media (max-width: 768px) {
+      .section {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>🌼 மலர் கடை - பதிவு மற்றும் பேமென்ட்</nav>
+
+  <!-- LEFT SIDE - Flower Order Form -->
+  <div class="section">
+    <h2>🌸 மலராடர் பதிவு செய்யவும்</h2>
+    <form id="flowerForm">
+      <label for="name">👤 பெயர்</label>
+      <input type="text" id="name" placeholder="Enter your name" required>
+
+      <label for="mobile">📱 மொபைல் எண்</label>
+      <input type="text" id="mobile" placeholder="உங்கள் மொபைல் எண்" required>
+
+      <label for="address">🏡 முகவரி</label>
+      <input type="text" id="address" placeholder="உங்கள் முகவரி" required>
+
+      <label for="flower">💐 பூ வகை</label>
+      <select id="flower" required>
+        <option value="">-- பூவை தேர்வு செய்யவும் --</option>
+        <option value="மல்லி">மல்லி</option>
+        <option value="ரோசா">ரோஜா</option>
+        <option value="செம்பருத்தி">செம்பருத்தி</option>
+        <option value="துளசி">துளசி</option>
+      </select>
+
+      <label for="qty">⚖️ அளவு</label>
+      <input type="text" id="qty" placeholder="உதாரணம்: 250g, 1kg" required>
+
+      <label for="delivery">🚚 ஹோம் டெலிவரி</label>
+      <select id="delivery">
+        <option value="இல்லை">இல்லை</option>
+        <option value="ஆம்">ஆம்</option>
+      </select>
+
+      <div id="deliveryInfo" class="delivery-info" style="display: none;">
+        🏷️ <strong>#ஹோம் டெலிவரி:</strong> 3 கி.மீ வரைக்கும் ₹10 மட்டுமே!
+      </div>
+
+      <button type="submit">📤 வாட்ஸ்அப்பில் மலராடர் பகிர</button>
+    </form>
+  </div>
+
+  <!-- RIGHT SIDE - Payment Section -->
+  <div class="section">
+    <h2>🌸 மலர் கடை பேமென்ட்</h2>
+
+    <div style="text-align:center; margin-bottom: 10px;">
+      <img src="your-logo.png" alt="மலர் கடை லோகோ" style="max-width: 100px; border-radius: 50%;">
+      <lottie-player src="https://assets5.lottiefiles.com/packages/lf20_touohxv0.json" background="transparent" speed="1" style="width: 150px; height: 150px;" loop autoplay></lottie-player>
+    </div>
+
+    <form class="payment-form" id="paymentForm">
+      <p style="text-align: center; color:#c2185b;">பார் கோட் ஸ்கேன் செய்து பணம் செலுத்துங்கள்</p>
+      <div style="text-align:center;">
+        <img src="gpay-qr-code.jpg" alt="GPay QR Code">
+      </div>
+
+      <label for="upiId">UPI ஐடி</label>
+      <div style="display:flex; align-items:center;">
+        <input type="text" id="upiId" value="malarkadai@oksbi" readonly>
+        <button type="button" onclick="copyToClipboard('upiId')" style="margin-left:10px;">நகலெடுக</button>
+      </div>
+
+      <label for="gpayNumber">GPay நம்பர்</label>
+      <div style="display:flex; align-items:center;">
+        <input type="text" id="gpayNumber" value="7305283539" readonly>
+        <button type="button" onclick="copyToClipboard('gpayNumber')" style="margin-left:10px;">நகலெடுக</button>
+      </div>
+
+      <label for="payerName">உங்கள் பெயர் (Your GPay Name)</label>
+      <input type="text" id="payerName" placeholder="பெயர்" required>
+
+      <label for="paymentMessage">எவ்வளவு பணம் செலுத்துள்ளதும் மறித்தும் தகவல்</label>
+      <textarea id="paymentMessage" placeholder="உங்கள் செய்தியை உள்ளிடுங்க..." rows="4" required></textarea>
+
+      <label for="paymentDate">பணம் செலுத்திய தேதி</label>
+      <input type="date" id="paymentDate" readonly>
+
+      <label for="paymentTime">பணம் செலுத்திய நேரம்</label>
+      <input type="time" id="paymentTime" required>
+
+      <div class="example-box">
+        <strong>உதாரணம்:</strong><br>
+        🔊 <strong>பெயர்:</strong> ரம்யா<br>
+        🔊 <strong>தொகை:</strong> ரூ.500<br>
+        🔊 <strong>தகவல்:</strong> 500 ரூபாய் செலுத்திரது.<br>
+        🔊 <strong>நேரம்:</strong> காலை 10:30<br>
+      </div>
+
+      <button type="submit">📤 வாட்ஸ் அப்பில் பகிரவும்</button>
+    </form>
+  </div>
+
+  <audio id="submitSound" src="https://assets.mixkit.co/sfx/preview/mixkit-confirmation-tone-2867.mp3"></audio>
+
+  <script>
+    // Delivery Info Show/Hide
+    document.getElementById("delivery").addEventListener("change", function() {
+      document.getElementById("deliveryInfo").style.display = this.value === "ஆம்" ? "block" : "none";
+    });
+
+    // Flower Form Submission
+    document.getElementById("flowerForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const mobile = document.getElementById("mobile").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const flower = document.getElementById("flower").value.trim();
+      const qty = document.getElementById("qty").value.trim();
+      const delivery = document.getElementById("delivery").value.trim();
+      const date = new Date().toLocaleDateString("ta-IN");
+
+      let message = `🌸 மலராடர் பதிவு:\n👤 பெயர்: ${name}\n📱 மொபைல்: ${mobile}\n🏡 முகவரி: ${address}\n💐 பூ வகை: ${flower}\n⚖️ அளவு: ${qty}\n🚚 ஹோம் டெலிவரி: ${delivery}\n📅 தேதி: ${date}`;
+      if (delivery === "ஆம்") {
+        message += `\n🏷️ #ஹோம் டெலிவரி: 3 கி.மீ வரை ₹10 மட்டுமே`;
+      }
+
+      const waUrl = `https://wa.me/7305283539?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank');
+    });
+
+    // Set today's date
+    document.addEventListener("DOMContentLoaded", function() {
+      document.getElementById("paymentDate").value = new Date().toISOString().split("T")[0];
+    });
+
+    // Payment form submit
+    document.getElementById("paymentForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      document.getElementById("submitSound").play();
+      const name = document.getElementById("payerName").value;
+      const message = document.getElementById("paymentMessage").value;
+      const date = document.getElementById("paymentDate").value;
+      const time = document.getElementById("paymentTime").value;
+
+      const finalMessage = `வணக்கம் மலர் கடை! நான் பேமென்ட் செய்துள்ளேன்.\nபெயர்: ${name}\nதேதி: ${date}\nநேரம்: ${time}\nதகவல்: ${message}`;
+      const waLink = `https://wa.me/7305283539?text=${encodeURIComponent(finalMessage)}`;
+      window.open(waLink, "_blank");
+      alert("வாட்ஸ் அப்பில் உங்கள் தகவல் பகிரப்பட்டது!");
+    });
+
+    function copyToClipboard(id) {
+      const copyText = document.getElementById(id);
+      copyText.select();
+      copyText.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(copyText.value).then(() => {
+        alert("நகலெடுக்கப்பட்டது: " + copyText.value);
+      });
+    }
+  </script>
+</body>
+</html>
